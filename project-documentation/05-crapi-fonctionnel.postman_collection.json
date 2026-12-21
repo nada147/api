@@ -1,0 +1,136 @@
+{
+  "info": {
+    "_postman_id": "f4a39bd4-68f5-4ddb-bfd3-8de908a414a7",
+    "name": "crAPI — parcours fonctionnels locaux",
+    "description": "Requêtes fonctionnelles légitimes pour l'instance locale. Les variables de compte et de jeton sont vides; renseigner uniquement des données fictives dans un environnement Postman local. Ne pas partager un environnement rempli.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8888" },
+    { "key": "name", "value": "" },
+    { "key": "email", "value": "" },
+    { "key": "number", "value": "" },
+    { "key": "password", "value": "" },
+    { "key": "token", "value": "" },
+    { "key": "productId", "value": "" },
+    { "key": "postId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Parcours compte",
+      "item": [
+        {
+          "name": "Health web",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "Créer un compte fictif",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{name}}\",\n  \"email\": \"{{email}}\",\n  \"number\": \"{{number}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/identity/api/auth/signup"
+          }
+        },
+        {
+          "name": "Connexion",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/identity/api/auth/login"
+          }
+        },
+        {
+          "name": "Tableau de bord",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/identity/api/v2/user/dashboard"
+          }
+        },
+        {
+          "name": "Véhicules du compte",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/identity/api/v2/vehicle/vehicles"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Parcours applicatifs",
+      "item": [
+        {
+          "name": "Produits",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/workshop/api/shop/products?limit=10&offset=0"
+          }
+        },
+        {
+          "name": "Créer une commande",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"product_id\": \"{{productId}}\",\n  \"quantity\": 1\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/workshop/api/shop/orders"
+          }
+        },
+        {
+          "name": "Publications récentes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/community/api/v2/community/posts/recent?limit=10&offset=0"
+          }
+        },
+        {
+          "name": "Créer une publication fictive",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Publication de test\",\n  \"content\": \"Contenu fictif pour le parcours fonctionnel local.\"\n}",
+              "options": { "raw": { "language": "json" } }
+            },
+            "url": "{{baseUrl}}/community/api/v2/community/posts"
+          }
+        },
+        {
+          "name": "Lire une publication",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/community/api/v2/community/posts/{{postId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

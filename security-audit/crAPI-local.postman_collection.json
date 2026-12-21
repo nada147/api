@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "crAPI local — Parcours fonctionnels Identity et Workshop",
+    "description": "Requêtes fonctionnelles uniquement, pour un compte fictif que vous contrôlez. Renseigner email_demo et password_demo dans un environnement Postman local. Après Connexion, renseigner jeton_session localement avec le jeton reçu, sans l’exporter. Utiliser uniquement une commande appartenant au compte connecté pour le détail. Les tests de refus sont décrits dans les fiches et prévus dans les suites isolées après correction.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "email_demo",
+      "value": ""
+    },
+    {
+      "key": "password_demo",
+      "value": ""
+    },
+    {
+      "key": "jeton_session",
+      "value": ""
+    },
+    {
+      "key": "ma_commande_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Sonde Identity",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [],
+        "url": "http://127.0.0.1:8888/identity/health_check"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Statut HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Sonde Workshop",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [],
+        "url": "http://127.0.0.1:8888/workshop/health_check/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Statut HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Connexion du compte de démonstration",
+      "request": {
+        "method": "POST",
+        "auth": {
+          "type": "noauth"
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "http://127.0.0.1:8888/identity/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email_demo}}\",\n  \"password\": \"{{password_demo}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Statut HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Le jeton de session est présent\", function () { pm.expect(typeof pm.response.json().token === \"string\" && pm.response.json().token.length > 0).to.be.true; });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Mon tableau de bord",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{jeton_session}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [],
+        "url": "http://127.0.0.1:8888/identity/api/v2/user/dashboard"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Statut HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Mes commandes",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{jeton_session}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [],
+        "url": "http://127.0.0.1:8888/workshop/api/shop/orders/all"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Statut HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Détail de ma commande",
+      "request": {
+        "method": "GET",
+        "auth": {
+          "type": "bearer",
+          "bearer": [
+            {
+              "key": "token",
+              "value": "{{jeton_session}}",
+              "type": "string"
+            }
+          ]
+        },
+        "header": [],
+        "url": "http://127.0.0.1:8888/workshop/api/shop/orders/{{ma_commande_id}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Statut HTTP 200\", function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "response": []
+    }
+  ]
+}

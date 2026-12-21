@@ -1,0 +1,7 @@
+debug.log
+Dockerfile
+.git/
+__pycache__/
+certs/
+reports/
+test-reports/

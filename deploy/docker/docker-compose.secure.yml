@@ -1,0 +1,71 @@
+services:
+  crapi-identity:
+    container_name: crapi-secure-identity
+    image: crapi/crapi-identity:${VERSION:?}
+    environment:
+      TLS_ENABLED: "true"
+      TLS_KEYSTORE_PASSWORD: ${TLS_KEYSTORE_PASSWORD:?}
+      TLS_KEY_PASSWORD: ${TLS_KEYSTORE_PASSWORD:?}
+      CORS_ALLOWED_ORIGINS: http://localhost:8889,https://localhost:8444
+
+  crapi-community:
+    container_name: crapi-secure-community
+    image: crapi/crapi-community:${VERSION:?}
+    environment:
+      TLS_ENABLED: "true"
+      CORS_ALLOWED_ORIGINS: http://localhost:8889,https://localhost:8444
+
+  crapi-workshop:
+    container_name: crapi-secure-workshop
+    image: crapi/crapi-workshop:${VERSION:?}
+    environment:
+      TLS_ENABLED: "true"
+      ALLOWED_HOSTS: localhost,127.0.0.1,crapi-workshop,testserver
+      CORS_ALLOWED_ORIGINS: http://localhost:8889,https://localhost:8444
+
+  crapi-chatbot:
+    container_name: crapi-secure-chatbot
+    image: crapi/crapi-chatbot:${VERSION:?}
+    ports: !override
+      - "127.0.0.1:5501:5500"
+    environment:
+      TLS_ENABLED: "true"
+      CORS_ALLOWED_ORIGINS: http://localhost:8889,https://localhost:8444
+
+  crapi-web:
+    container_name: crapi-secure-web
+    image: crapi/crapi-web:${VERSION:?}
+    ports: !override
+      - "127.0.0.1:8889:80"
+      - "127.0.0.1:8444:443"
+
+  postgresdb:
+    container_name: crapi-secure-postgres
+
+  mongodb:
+    container_name: crapi-secure-mongodb
+
+  chromadb:
+    container_name: crapi-secure-chromadb
+
+  mailhog:
+    container_name: crapi-secure-mailhog
+    image: crapi/mailhog:latest
+    ports: !override
+      - "127.0.0.1:8026:8025"
+
+  api.mypremiumdealership.com:
+    container_name: crapi-secure-gateway
+    image: crapi/gateway-service:${VERSION:?}
+
+networks:
+  default:
+    name: crapi-secure-network
+
+volumes:
+  postgresql-data:
+    name: crapi-secure-postgresql-data
+  mongodb-data:
+    name: crapi-secure-mongodb-data
+  chromadb-data:
+    name: crapi-secure-chromadb-data
