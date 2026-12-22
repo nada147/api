@@ -37,4 +37,12 @@ class Config:
     MAX_CONTENT_LENGTH = int(os.getenv("MAX_CONTENT_LENGTH", 100000))
     CHROMA_HOST = CHROMA_HOST
     CHROMA_PORT = CHROMA_PORT
+    CORS_ALLOWED_ORIGINS = [
+        origin.strip()
+        for origin in os.getenv(
+            "CORS_ALLOWED_ORIGINS",
+            "http://localhost:8888,https://localhost:8443",
+        ).split(",")
+        if origin.strip()
+    ]
     CHATBOT_LIFE = int(os.getenv("CHATBOT_LIFE", "1"))

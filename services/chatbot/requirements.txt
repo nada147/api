@@ -21,6 +21,7 @@ quart-cors==0.8.0
 motor==3.7.1
 faiss-cpu==1.12.0
 psycopg2-binary==2.9.11
+SQLAlchemy==2.0.43
 uvicorn==0.38.0
 langchain-aws
 langchain-google-vertexai
