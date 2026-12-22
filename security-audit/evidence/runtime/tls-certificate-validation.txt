@@ -1,0 +1,39 @@
+Validation de la génération des certificats TLS locaux — 2026-12-22
+====================================================================
+
+Contexte: le dossier deploy/docker/certs/ est absent d'un clone neuf (ignoré par Git).
+Génération effectuée avec le script existant du dépôt, depuis Git Bash:
+
+  MSYS2_ARG_CONV_EXCL='/CN=' sh deploy/docker/generate-dev-certs.sh
+
+Remarque Windows/Git Bash: sans MSYS2_ARG_CONV_EXCL='/CN=', Git Bash convertit l'argument
+'-subj /CN=...' en chemin Windows et la commande OpenSSL échoue. Avec l'exclusion ciblée,
+le script termine avec le code 0.
+
+Fichiers produits (noms uniquement, aucune clé ni secret reproduit ici):
+  deploy/docker/certs/ca.crt
+  deploy/docker/certs/ca.key (privé, ignoré par Git)
+  deploy/docker/certs/keystore.env (mot de passe, ignoré par Git)
+  deploy/docker/certs/identity/server.crt, server.key, server.p12
+  deploy/docker/certs/community/server.crt, server.key
+  deploy/docker/certs/workshop/server.crt, server.key
+  deploy/docker/certs/chatbot/server.crt, server.key
+  deploy/docker/certs/web/server.crt, server.key
+  deploy/docker/certs/gateway/server.crt, server.key
+  deploy/docker/certs/keys/jwks.json
+
+Vérification de la chaîne et du nom d'hôte (openssl verify -CAfile ca.crt -verify_hostname <hôte>):
+  identity  (crapi-identity)                : deploy/docker/certs/identity/server.crt: OK
+  community (crapi-community)               : deploy/docker/certs/community/server.crt: OK
+  workshop  (crapi-workshop)                : deploy/docker/certs/workshop/server.crt: OK
+  chatbot   (crapi-chatbot)                 : deploy/docker/certs/chatbot/server.crt: OK
+  web       (crapi-web)                     : deploy/docker/certs/web/server.crt: OK
+  gateway   (api.mypremiumdealership.com)   : deploy/docker/certs/gateway/server.crt: OK
+
+Vérifications Git après génération:
+  git status --short: vide (les certificats sont couverts par deploy/docker/certs/ dans .gitignore)
+
+Portée de la preuve:
+  - confirme que le script de génération fonctionne sur ce poste et que les certificats
+    contiennent la chaîne et les SAN attendus ;
+  - ne confirme pas un échange TLS réel entre conteneurs (aucun conteneur crAPI démarré).

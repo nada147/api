@@ -1,0 +1,230 @@
+{
+  "summary": {
+    "label": "baseline",
+    "base_url": "http://127.0.0.1:8888",
+    "mode": "before",
+    "counts": {
+      "PASS": 4,
+      "FAIL": 14,
+      "PENDING_LOG_CHECK": 1
+    },
+    "credentials_recorded": false
+  },
+  "tests": [
+    {
+      "id": "ENV-HEALTH",
+      "category": "environnement",
+      "type": "I",
+      "description": "GET /health via le proxy Web",
+      "expected_after": "200",
+      "http_status": 200,
+      "message": "",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SEC-API1-01",
+      "category": "API1",
+      "type": "I",
+      "description": "Proprietaire lit sa commande",
+      "expected_after": "200",
+      "http_status": 200,
+      "message": "",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SEC-API1-02",
+      "category": "API1",
+      "type": "I",
+      "description": "Autre utilisateur lit la commande d'un tiers",
+      "expected_after": "404/403",
+      "http_status": 200,
+      "message": "",
+      "verdict": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": "SEC-API1-03",
+      "category": "API1",
+      "type": "I",
+      "description": "Lecture de commande sans JWT",
+      "expected_after": "401",
+      "http_status": 200,
+      "message": "",
+      "verdict": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": "SEC-API5-01",
+      "category": "API5",
+      "type": "I",
+      "description": "Utilisateur normal appelle une vue reservee au mecanicien",
+      "expected_after": "403",
+      "http_status": 200,
+      "message": "",
+      "verdict": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": "SEC-API7-01",
+      "category": "API7",
+      "type": "I",
+      "description": "Le client ne choisit pas la destination du callback (sentinelle locale)",
+      "expected_after": "0 requete vers la sentinelle ; callback interne",
+      "http_status": 200,
+      "message": "",
+      "verdict": "FAIL",
+      "detail": "sentinelle_http_hits=1 callback_interne=200"
+    },
+    {
+      "id": "SEC-API10-01",
+      "category": "API10",
+      "type": "I",
+      "description": "Callback sortant : certificat non fiable refuse / destination interne verifiee",
+      "expected_after": "0 requete vers la sentinelle HTTPS auto-signee",
+      "http_status": 200,
+      "message": "",
+      "verdict": "FAIL",
+      "detail": "sentinelle_https_hits=1"
+    },
+    {
+      "id": "SEC-API10-02",
+      "category": "API10",
+      "type": "I",
+      "description": "Handshake TLS reel entre Workshop et son callback interne avec la CA locale",
+      "expected_after": "200 du service interne via HTTPS",
+      "http_status": 200,
+      "message": "",
+      "verdict": "FAIL",
+      "detail": "callback_interne_ok=False"
+    },
+    {
+      "id": "SEC-API1-04",
+      "category": "API1",
+      "type": "I",
+      "description": "Demande de service Workshop lue par un autre proprietaire",
+      "expected_after": "200 et liste vide",
+      "http_status": 200,
+      "message": "",
+      "verdict": "FAIL",
+      "detail": "nombre_demandes_visibles=1"
+    },
+    {
+      "id": "SEC-API5-02",
+      "category": "API5",
+      "type": "I",
+      "description": "Mecanicien non assigne lit la demande d'un autre",
+      "expected_after": "404/403",
+      "http_status": 200,
+      "message": "",
+      "verdict": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": "SEC-API5-03",
+      "category": "API5",
+      "type": "I",
+      "description": "DELETE /identity/api/v2/admin/videos/{id} par un non-admin",
+      "expected_after": "401/403 et video conservee",
+      "http_status": 200,
+      "message": "User video deleted successfully.",
+      "verdict": "FAIL",
+      "detail": "video_conservee_apres_tentative=False relecture_http=404"
+    },
+    {
+      "id": "SEC-API5-04",
+      "category": "API5",
+      "type": "I",
+      "description": "DELETE video admin sans authentification",
+      "expected_after": "401",
+      "http_status": 401,
+      "message": "",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SEC-API2-01",
+      "category": "API2",
+      "type": "I",
+      "description": "JWT non signe (alg=none) rejete",
+      "expected_after": "401",
+      "http_status": 200,
+      "message": "",
+      "verdict": "FAIL",
+      "detail": ""
+    },
+    {
+      "id": "SEC-API2-02",
+      "category": "API2",
+      "type": "I",
+      "description": "JWT expire, signe par une autre cle ou HS256 rejetes",
+      "expected_after": "401 pour les trois",
+      "http_status": 200,
+      "message": "",
+      "verdict": "FAIL",
+      "detail": "expire=200 autre_cle=401 hs256=401"
+    },
+    {
+      "id": "SEC-API2-03",
+      "category": "API2",
+      "type": "I",
+      "description": "JWT RS256 valide accepte (non-regression)",
+      "expected_after": "200",
+      "http_status": 200,
+      "message": "",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "SEC-API2-04",
+      "category": "API2",
+      "type": "I",
+      "description": "API key generee avec expiration (exp)",
+      "expected_after": "exp present",
+      "http_status": 200,
+      "message": "Api Key generated successfully. Use it in authorization header with ApiKey prefix.",
+      "verdict": "FAIL",
+      "detail": "exp_present=False"
+    },
+    {
+      "id": "SEC-API8-01",
+      "category": "API8",
+      "type": "I",
+      "description": "Origine non autorisee : aucun Access-Control-Allow-Origin permissif",
+      "expected_after": "en-tete absent",
+      "http_status": 200,
+      "message": "",
+      "verdict": "FAIL",
+      "detail": "identity='*' workshop='*'"
+    },
+    {
+      "id": "SEC-API8-02",
+      "category": "API8",
+      "type": "I",
+      "description": "Origine autorisee : origine refletee",
+      "expected_after": "ACAO=http://localhost:8888",
+      "http_status": 200,
+      "message": "",
+      "verdict": "FAIL",
+      "detail": "identity='*' workshop='*'"
+    },
+    {
+      "id": "SEC-API8-03",
+      "category": "API8",
+      "type": "I",
+      "description": "Canari fictif absent des journaux du proxy Web (verification separee)",
+      "expected_after": "canari absent des journaux",
+      "http_status": null,
+      "message": "",
+      "verdict": "PENDING_LOG_CHECK",
+      "detail": "canari envoye dans la query string ; verification par docker logs"
+    }
+  ],
+  "state": {
+    "vin_created": true,
+    "order_created": true,
+    "service_request_id": null,
+    "canary": "RTCANARY32aa35c7bbe2481b"
+  }
+}

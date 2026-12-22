@@ -1,0 +1,27 @@
+# 15 — Risques résiduels (Mission 05)
+
+Date : 2026-12-22. Ces risques sont issus des observations locales réelles après la validation runtime. La liste ne prétend pas couvrir toute la surface : seules six catégories OWASP ont été ciblées par les Missions 02 à 04.
+
+| ID | Catégorie | Risque résiduel | Preuve / origine | Niveau | Action recommandée | État |
+|---|---|---|---|---|---|---|
+| R1 | Reproductibilité | Le commit `b5fc307…` et les branches `develop` / `secure-version` restent absents du clone. La baseline locale utilise les images publiques `latest`, non attribuables au commit. | `git log`, `git branch -a`, `evidence/runtime/images-and-digests.txt` | Moyen | Publier les branches et le commit, ou désigner officiellement une référence source pour la baseline. | Ouvert |
+| R2 | Images `latest` mutables | Les images originales sont des tags `latest` tirés de Docker Hub ; le contenu peut changer. Seuls les digests consignés permettent de reconnaître la version testée. | `images-and-digests.txt` | Faible | Épingler les images par digest dans une future baseline. | Atténué par les digests |
+| R3 | API5 — contrôle de rôle | ~~Suppression de la vidéo admin par tout utilisateur authentifié.~~ Corrigé : règle `hasRole("ADMIN")` sur `DELETE /identity/api/v2/admin/videos/**` ; un non-admin reçoit 401 et la vidéo est conservée. L'admin reçoit 404 sur un identifiant inexistant. | `WebSecurityConfig.java`, tests SEC-API5-03/04, journal `secure-workshop-tests.log` | Faible | Maintenir le test de non-régression API5. | Clos (vérifié runtime) |
+| R4 | API10 — TLS runtime | Handshakes HTTPS locaux validés via le proxy (8444/8889 avec la CA locale) et le callback interne (200). Les autres flux interservices TLS n'ont pas été testés un par un. | Tests SEC-API10-01/02, REC-01 | Faible | Ajouter un contrôle TLS par service si le périmètre s'élargit. | Réduit |
+| R5 | API8 — CORS et journaux | CORS testé par requêtes HTTP (préflight) et non dans un navigateur réel ; canari absent des journaux du proxy Web sécurisé. Les niveaux `debug` restent actifs. | Tests SEC-API8-01/02/03, `secure-log-canary.txt` | Faible | Désactiver les niveaux `debug` hors laboratoire et refaire un test navigateur. | Réduit |
+| R6 | API7 / API10 — preuve | Destination de callback et refus du certificat auto-signé validés par sentinelles locales et par le test mocké (12/12). Aucun test vers un système externe (conforme au périmètre). | Test API7-01, SEC-API10-01, `secure-api7-mocked-tests.log` | Faible | Conserver les sentinelles locales dans le plan de test. | Réduit |
+| R7 | API3 / API4 / API6 / API9 | BOPLA, consommation de ressources, abus de flux métier et inventaire des routes non évalués. | `project-documentation/04-security-checklist.md` | Moyen | Ajouter des tests ciblés sans charge élevée ; maintenir l'inventaire OpenAPI. | Ouvert |
+| R8 | Non-régression | 9/9 parcours réussis avant et après ; 27/27 tests Workshop, 12/12 tests API7. Les collections Postman n'ont pas été rejouées (Newman absent). | `13-regression-test-results.md` | Faible | Rejouer la collection Postman avec Newman si disponible. | Réduit |
+| R9 | Secrets et matériel TLS | Identifiants de démonstration dans Compose et `.env` ; certificats et clés privées dans `deploy/docker/certs/` (ignoré par Git). | `deploy/docker/.env`, `deploy/docker/certs/` | Moyen | Ne jamais commiter `certs/` ; limiter les secrets au laboratoire ; régénérer avant toute exposition. | Ouvert (laboratoire) |
+| R10 | Chaîne de build | `build-secure-images.ps1` et `deploy-secure.ps1` référencent des tags `secure-a7c0266`, `secure-17dc76f`, `secure-125fdf3` absents du clone ; ils n'ont pas été utilisés. | `deploy/docker/build-secure-images.ps1` | Faible | Adapter les scripts au snapshot publié (`secure-7a9cff0`) et aux correctifs. | Ouvert |
+| R11 | Correctifs locaux non commités | 3 fichiers modifiés localement (`WebSecurityConfig.java`, `requirements.txt`, `chatbot/config.py`) sans commit ni push. | `git status`, `git diff` | Moyen | Relire, commiter et publier les correctifs dans une branche dédiée. | Ouvert |
+| R12 | Défaut du snapshot Chatbot | Le snapshot `7a9cff0` ne démarre pas sans les correctifs SQLAlchemy et CORS. | `chatbot/config.py`, `requirements.txt`, journaux de build | Moyen | Intégrer les correctifs au dépôt (commit) pour rendre le build reproductible. | Atténué localement |
+| R13 | Surcharge de port locale | Le port 5500 est occupé par un autre processus du poste ; le MCP original utilise 5508 via une surcharge Compose temporaire hors dépôt `/tmp/crapi-run/original-override.yml`. | `docker ps`, surcharge locale | Faible | Libérer le port 5500 ou conserver la surcharge dans la doc de démonstration. | Contourné |
+| R14 | Réponse 401 sur API5-03 | Un non-admin qui tente de supprimer une vidéo admin reçoit 401 « Invalid Token » (et non 403). Le refus est effectif mais le code ne distingue pas « non authentifié » et « non autorisé ». | `secure-runtime-security.json`, `JwtAuthEntryPoint.java` | Faible | Ajouter un `AccessDeniedHandler` renvoyant 403 si un code sémantique strict est souhaité. | Accepté |
+
+## Limites générales
+
+- Les Missions 02 à 04 n'ont corrigé que six catégories OWASP ciblées. crAPI reste une application pédagogique volontairement vulnérable sur d'autres points.
+- Aucun test de charge, de fuzzing ou d'exploitation n'a été exécuté.
+- Les tests ciblés ne remplacent pas une revue complète ni ne permettent d'affirmer que l'application est sécurisée.
+- Aucune capture d'écran n'a été produite.

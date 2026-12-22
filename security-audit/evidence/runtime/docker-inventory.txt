@@ -1,0 +1,33 @@
+Inventaire Docker lié à crAPI — 2026-12-22
+==========================================
+
+Commande: docker info --format '{{.ServerVersion}}'
+Résultat: 28.5.1
+
+Commande: docker ps -a --format '{{.Names}}|{{.Image}}|{{.Status}}|{{.Ports}}' | grep -iE 'crapi|mailhog|postgresdb|mypremium'
+Résultat: (aucune ligne)
+
+Commande: docker images --format '{{.Repository}}:{{.Tag}}|{{.ID}}|{{.CreatedAt}}' | grep -iE 'crapi|mailhog'
+Résultat: (aucune ligne)
+Nombre total d'images sur le poste: 30, aucune image crAPI.
+
+Commande: docker volume ls --format '{{.Name}}' | grep -iE 'crapi|postgresql-data|mongodb-data|chromadb'
+Résultat: (aucune ligne)
+
+Commande: docker network ls --format '{{.Name}}' | grep -i crapi
+Résultat: (aucune ligne)
+
+Commande: docker image inspect <tag> --format '{{.Id}}' pour:
+  crapi/crapi-identity:secure-17dc76f
+  crapi/crapi-community:secure-a7c0266
+  crapi/crapi-web:secure-a7c0266
+  crapi/gateway-service:secure-125fdf3
+  crapi/crapi-workshop:api1-local-b5fc307
+  crapi/crapi-identity:latest
+  crapi/crapi-workshop:latest
+Résultat: aucune image trouvée pour chacun des tags.
+
+Commande: netstat -ano | grep LISTENING | grep -E ':8888|:8889|:8443|:8444|:8025|:8026'
+Résultat: (aucune ligne)
+
+Remarque: d'autres projets Docker (zt-atlas, lakehouse) étaient démarrés sur le poste. Ils n'ont pas été modifiés et ne concernent pas crAPI.

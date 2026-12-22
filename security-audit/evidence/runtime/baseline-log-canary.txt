@@ -1,0 +1,6 @@
+# Preuve journalisation — pile originale (crapi-web)
+Date: 2026-12-22T18:17:09Z
+Canari fictif envoye: RTCANARY32aa35c7bbe2481b
+Occurrences dans docker logs crapi-web: 1
+Ligne observee (extrait):
+172.22.0.1 - - [22/Dec/2026:18:16:52 +0000] "GET /identity/health_check?rt_canary=RTCANARY32aa35c7bbe2481b HTTP/1.1" 200 42 "-" "python-requests/2.34.2"

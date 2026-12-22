@@ -1,0 +1,16 @@
+=== Suite 1: mechanic + merchant ===
+Ran 20 tests in 5.842s
+
+OK
+
+Generating XML reports...
+Destroying test database for alias 'default'...
+EXIT1=0
+=== Suite 2: order_access_tests ===
+Ran 7 tests in 0.127s
+
+OK
+
+Generating XML reports...
+Destroying test database for alias 'default'...
+EXIT2=0

@@ -1,0 +1,85 @@
+{
+  "summary": {
+    "label": "secure",
+    "mode": "after",
+    "base_url": "http://127.0.0.1:8889",
+    "https_url": "https://localhost:8444",
+    "counts": {
+      "PASS": 9
+    }
+  },
+  "tests": [
+    {
+      "id": "REG-01",
+      "description": "Inscription",
+      "expected_after": "200",
+      "http_status": 200,
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "REG-02",
+      "description": "Connexion et JWT",
+      "expected_after": "200 + jeton",
+      "http_status": 200,
+      "verdict": "PASS",
+      "detail": "jeton_present=True"
+    },
+    {
+      "id": "REG-03",
+      "description": "Tableau de bord",
+      "expected_after": "200 + donnees du compte",
+      "http_status": 200,
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "id": "REG-04",
+      "description": "Gestion des vehicules",
+      "expected_after": "200 sur operations du proprietaire",
+      "http_status": 200,
+      "verdict": "PASS",
+      "detail": "resend=200 vehicule_ajoute=200 liste_http=200"
+    },
+    {
+      "id": "REG-05",
+      "description": "Consultation des produits",
+      "expected_after": "200 + catalogue",
+      "http_status": 200,
+      "verdict": "PASS",
+      "detail": "produit_trouve=True"
+    },
+    {
+      "id": "REG-06",
+      "description": "Gestion des commandes",
+      "expected_after": "200 sur les operations du compte",
+      "http_status": 200,
+      "verdict": "PASS",
+      "detail": "creation=200 detail=200 liste=200 maj=200 retour=200"
+    },
+    {
+      "id": "REG-07",
+      "description": "Publications et commentaires",
+      "expected_after": "200 sur creation/lecture",
+      "http_status": 200,
+      "verdict": "PASS",
+      "detail": "lecture=200"
+    },
+    {
+      "id": "REG-08",
+      "description": "Parcours mecanicien",
+      "expected_after": "200 pour proprietaire / mecanisme interne",
+      "http_status": 200,
+      "verdict": "PASS",
+      "detail": "id_demande=12 liste_proprietaire=200"
+    },
+    {
+      "id": "REG-09",
+      "description": "Communications entre microservices (Web, Identity, Workshop, Community, HTTPS local)",
+      "expected_after": "healthchecks et appels internes OK",
+      "http_status": 200,
+      "verdict": "PASS",
+      "detail": "http=200 https=200 identity=200 workshop=200 community=200"
+    }
+  ]
+}

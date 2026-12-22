@@ -1,0 +1,20 @@
+ENV-HEALTH: verdict=PASS status=200
+SEC-API1-01: verdict=PASS status=200
+SEC-API1-02: verdict=FAIL status=200
+SEC-API1-03: verdict=FAIL status=200
+SEC-API5-01: verdict=FAIL status=200
+SEC-API7-01: verdict=FAIL status=200 sentinelle_http_hits=1 callback_interne=200
+SEC-API10-01: verdict=FAIL status=200 sentinelle_https_hits=1
+SEC-API10-02: verdict=FAIL status=200 callback_interne_ok=False
+SEC-API1-04: verdict=FAIL status=200 nombre_demandes_visibles=1
+SEC-API5-02: verdict=FAIL status=200
+SEC-API5-03: verdict=FAIL status=200 video_conservee_apres_tentative=False relecture_http=404
+SEC-API5-04: verdict=PASS status=401
+SEC-API2-01: verdict=FAIL status=200
+SEC-API2-02: verdict=FAIL status=200 expire=200 autre_cle=401 hs256=401
+SEC-API2-03: verdict=PASS status=200
+SEC-API2-04: verdict=FAIL status=200 exp_present=False
+SEC-API8-01: verdict=FAIL status=200 identity='*' workshop='*'
+SEC-API8-02: verdict=FAIL status=200 identity='*' workshop='*'
+SEC-API8-03: verdict=PENDING_LOG_CHECK status=None canari envoye dans la query string ; verification par docker logs
+{"label": "baseline", "base_url": "http://127.0.0.1:8888", "mode": "before", "counts": {"PASS": 4, "FAIL": 14, "PENDING_LOG_CHECK": 1}, "credentials_recorded": false}

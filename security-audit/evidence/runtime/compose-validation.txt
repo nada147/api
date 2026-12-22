@@ -1,0 +1,35 @@
+Validation des configurations Docker Compose — 2026-12-22
+========================================================
+
+Prérequis: certificats et fichier keystore.env générés localement dans deploy/docker/certs/ (ignoré par Git).
+
+1) Configuration originale
+Commande:
+  docker compose --env-file deploy/docker/.env --env-file deploy/docker/certs/keystore.env -f deploy/docker/docker-compose.yml config --quiet
+Résultat: code de sortie 0 (configuration valide)
+
+2) Configuration sécurisée (surcharge isolée)
+Commande:
+  VERSION=secure-snapshot docker compose --env-file deploy/docker/.env --env-file deploy/docker/certs/keystore.env --project-name crapi-secure -f deploy/docker/docker-compose.yml -f deploy/docker/docker-compose.secure.yml config --quiet
+Résultat: code de sortie 0 (configuration valide)
+
+Éléments résolus observés (configuration sécurisée):
+- projet Compose: crapi-secure
+- réseau: crapi-secure-network
+- volumes: crapi-secure-postgresql-data, crapi-secure-mongodb-data, crapi-secure-chromadb-data
+- conteneurs: crapi-secure-identity, crapi-secure-community, crapi-secure-workshop, crapi-secure-chatbot, crapi-secure-web, crapi-secure-postgres, crapi-secure-mongodb, crapi-secure-chromadb, crapi-secure-mailhog, crapi-secure-gateway
+- ports publiés (loopback 127.0.0.1): 8889 (web HTTP), 8444 (web HTTPS), 8026 (MailHog), 5501 (MCP chatbot)
+- images requises (non présentes localement):
+    crapi/crapi-identity:secure-snapshot
+    crapi/crapi-community:secure-snapshot
+    crapi/crapi-workshop:secure-snapshot
+    crapi/crapi-chatbot:secure-snapshot
+    crapi/crapi-web:secure-snapshot
+    crapi/gateway-service:secure-snapshot
+    crapi/mailhog:latest
+    postgres:14
+    mongo:4.4
+    chromadb/chroma:latest
+
+3) Remarque
+Sans les certificats (deploy/docker/certs/ absent dans un clone neuf), la commande Compose originale échoue sur la variable obligatoire TLS_KEYSTORE_PASSWORD. C'est le comportement attendu du fichier docker-compose.yml.

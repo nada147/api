@@ -1,0 +1,10 @@
+REG-01: verdict=PASS status=200
+REG-02: verdict=PASS status=200 jeton_present=True
+REG-03: verdict=PASS status=200
+REG-04: verdict=PASS status=200 resend=200 vehicule_ajoute=200 liste_http=200
+REG-05: verdict=PASS status=200 produit_trouve=True
+REG-06: verdict=PASS status=200 creation=200 detail=200 liste=200 maj=200 retour=200
+REG-07: verdict=PASS status=200 lecture=200
+REG-08: verdict=PASS status=200 id_demande=9 liste_proprietaire=200
+REG-09: verdict=PASS status=200 http=200 https=200 identity=200 workshop=200 community=200
+{"label": "secure", "mode": "after", "base_url": "http://127.0.0.1:8889", "https_url": "https://localhost:8444", "counts": {"PASS": 9}}

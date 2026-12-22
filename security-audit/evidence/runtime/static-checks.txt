@@ -1,0 +1,51 @@
+Contrôles statiques exécutés — 2026-12-22
+=========================================
+
+1) Syntaxe Python (python -m py_compile)
+Fichiers:
+  services/workshop/crapi/shop/views.py
+  services/workshop/crapi/merchant/views.py
+  services/workshop/crapi/mechanic/views.py
+  services/workshop/crapi_site/settings.py
+  services/workshop/crapi/shop/order_access_tests.py
+  services/chatbot/src/mcpserver/server.py
+  security-audit/evidence/test_api7_destination_regression.py
+  security-audit/evidence/probe_cors_baseline.py
+  security-audit/evidence/secure-functional-validation.py
+Résultat: py_compile OK
+
+2) Validité JSON
+Fichiers:
+  project-documentation/05-crapi-fonctionnel.postman_collection.json (10 requêtes)
+  security-audit/crAPI-local.postman_collection.json (6 requêtes)
+  postman_collections/crAPI.postman_collection.json
+  postman_collections/crAPI.postman_environment.json
+  openapi-spec/crapi-openapi-spec.json (40 chemins, 44 opérations, 22 schémas)
+Résultat: OK pour les 5 fichiers
+
+3) Cohérence des livrables Mission 01 avec les compteurs du dépôt
+  OpenAPI: 40 chemins, 44 opérations, 22 schémas — identique au chiffre de project-documentation/04-api-inventory.md
+  Collection fonctionnelle: 10 requêtes — identique au chiffre de project-documentation/07-baseline.md
+  Collection locale d'audit: 6 requêtes — identique au chiffre de security-audit/04-API1-implementation.md
+
+4) Nombre de tests présents dans le snapshot sécurisé (comptage statique)
+  services/workshop/crapi/mechanic/tests.py           : 13 méthodes def test_
+  services/workshop/crapi/merchant/tests.py           : 7 méthodes def test_
+  services/workshop/crapi/shop/order_access_tests.py   : 7 méthodes def test_
+  services/identity/.../config/JwtProviderTest.java   : 2 annotations @Test
+  services/identity/.../service/Impl/UserServiceImplTest.java : 39 annotations @Test
+  security-audit/evidence/community_cors_regression_test.go : 2 fonctions Test*
+
+Ces tests n'ont pas été exécutés sur ce poste (voir runtime-test-matrix.md).
+
+5) Recherche statique des contremesures (emplacements confirmés)
+  API1 : services/workshop/crapi/shop/views.py (OrderControlView.get, @jwt_auth_required + filtre user=user)
+  API2 : services/identity/.../config/JwtProvider.java (RS256 strict, exp, nbf, signature)
+  API5 : services/workshop/crapi/mechanic/views.py (role MECH + get_mechanic_service_request)
+         INSUFFISANCE: services/identity/.../controller/ProfileController.java + ProfileServiceImpl.deleteAdminProfileVideo
+         (route DELETE /identity/api/v2/admin/videos/{video_id} sans contrôle de rôle ADMIN)
+  API7 : services/workshop/crapi/merchant/views.py (URL interne fixe, timeout=5, allow_redirects=False, verify=INTERNAL_CA_CERT)
+  API8 : services/community/api/middlewares/middlewares.go (allowlist CORS), services/workshop/crapi_site/settings.py
+         (CORS_ORIGIN_ALLOW_ALL=False), services/web/nginx*.template (log safe_access sans query/body)
+  API10: verify=INTERNAL_CA_CERT dans Workshop/chatbot, RootCAs+MinVersion TLS1.2 dans Community,
+         proxy_ssl_verify on dans nginx.ssl.conf.template

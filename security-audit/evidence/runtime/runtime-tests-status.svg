@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="380" viewBox="0 0 820 380" role="img" aria-label="Tests runtime avant et après correction">
+  <rect width="820" height="380" fill="#ffffff"/>
+  <text x="24" y="34" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#111827">Mission 05 — Tests runtime avant / après (2026-12-22)</text>
+  <text x="24" y="56" font-family="Arial, sans-serif" font-size="12" fill="#4b5563">Source : security-audit/evidence/runtime/runtime-test-matrix.md — 18 tests de sécurité, 9 parcours fonctionnels</text>
+
+  <g font-family="Arial, sans-serif" font-size="12" fill="#111827">
+    <rect x="520" y="72" width="12" height="12" fill="#10b981"/>
+    <text x="538" y="83">Réussis</text>
+    <rect x="610" y="72" width="12" height="12" fill="#ef4444"/>
+    <text x="628" y="83">Échoués</text>
+  </g>
+
+  <g font-family="Arial, sans-serif" font-size="13" fill="#111827">
+    <text x="24" y="116">Sécurité — avant (baseline)</text>
+    <rect x="230" y="102" width="60" height="20" fill="#10b981"/>
+    <rect x="290" y="102" width="300" height="20" fill="#ef4444"/>
+    <text x="604" y="117" font-weight="bold">3 / 18 (16,7 %)</text>
+
+    <text x="24" y="156">Sécurité — après (sécurisé)</text>
+    <rect x="230" y="142" width="360" height="20" fill="#10b981"/>
+    <text x="604" y="157" font-weight="bold">18 / 18 (100 %)</text>
+
+    <text x="24" y="206">Fonctionnel — avant (baseline)</text>
+    <rect x="230" y="192" width="360" height="20" fill="#10b981"/>
+    <text x="604" y="207" font-weight="bold">9 / 9 (100 %)</text>
+
+    <text x="24" y="246">Fonctionnel — après (sécurisé)</text>
+    <rect x="230" y="232" width="360" height="20" fill="#10b981"/>
+    <text x="604" y="247" font-weight="bold">9 / 9 (100 %)</text>
+
+    <text x="24" y="296">Canari dans les journaux Web</text>
+    <rect x="230" y="282" width="360" height="20" fill="#ef4444"/>
+    <text x="604" y="297" font-weight="bold">1 occurrence avant</text>
+    <rect x="230" y="306" width="360" height="20" fill="#10b981"/>
+    <text x="604" y="321" font-weight="bold">0 occurrence après</text>
+  </g>
+
+  <text x="24" y="352" font-family="Arial, sans-serif" font-size="11" fill="#6b7280">Échelle sécurité : 20 px par test (maximum 18 tests = 360 px). Avant = images publiques latest ; après = build local du snapshot 7a9cff0.</text>
+  <text x="24" y="368" font-family="Arial, sans-serif" font-size="11" fill="#6b7280">Les images originales latest ne sont pas attribuées au commit b5fc307 ; API3, API4, API6 et API9 ne sont pas évaluées.</text>
+</svg>

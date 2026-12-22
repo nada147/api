@@ -1,0 +1,41 @@
+# Synthèse des builds et tests source — pile sécurisée (Mission 05)
+Date : 2026-12-22 (poste local Windows, Docker Desktop 28.5.1)
+Source : snapshot 7a9cff0e0edfb6ca14346ab83838df45b7c2eca5 + 3 correctifs minimaux locaux (non commités).
+
+## Correctifs minimaux appliqués avant build
+1. services/identity/src/main/java/com/crapi/config/WebSecurityConfig.java
+   Ajout de la règle : DELETE /identity/api/v2/admin/videos/** -> hasRole("ADMIN").
+   Image Identity reconstruite, label com.crapi.patch=api5-admin-video-delete.
+2. services/chatbot/requirements.txt
+   Ajout de SQLAlchemy==2.0.43 (SQLAlchemy 2.1.10 non épinglé exigeait psycopg absent).
+3. services/chatbot/src/chatbot/config.py
+   Ajout de CORS_ALLOWED_ORIGINS (liste lue depuis la variable d'environnement CORS_ALLOWED_ORIGINS,
+   même format que mcpserver/config.py). Sans ce bloc, le chatbot échouait au démarrage :
+   AttributeError: type object 'Config' has no attribute 'CORS_ALLOWED_ORIGINS'.
+
+## Images construites (tag secure-7a9cff0)
+| Image | ID | Résultat |
+|---|---|---|
+| crapi/crapi-identity:secure-7a9cff0 | 1d795840788f | gradle build -> BUILD SUCCESSFUL (tâche :test incluse) ; labels OCI revision=7a9cff0..., version=secure-7a9cff0-api5patch |
+| crapi/crapi-community:secure-7a9cff0 | dd0a53251166 | go test dans le build : PASS (TestServer_Home, TestAccessControlMiddlewareAllowsConfiguredOrigin, TestAccessControlMiddlewareRejectsUnconfiguredPreflight) |
+| crapi/crapi-workshop:secure-7a9cff0 | 41711d1418a2 | build OK |
+| crapi/crapi-web:secure-7a9cff0 | 31695346a70f | build OK |
+| crapi/crapi-chatbot:secure-7a9cff0 | 5ae2075d1afd | build OK après épinglage SQLAlchemy et correctif CORS ; labels com.crapi.patch=pin-sqlalchemy-2.0.43,cors-origins-from-env |
+| crapi/gateway-service:secure-7a9cff0 | 946b2466ab7e | build OK |
+
+Digests et labels complets : images-and-digests.txt.
+
+## Tests source exécutés dans le conteneur sécurisé
+- Workshop, invocation 1 (crapi.mechanic.tests + crapi.merchant.tests), IS_TESTING=true, --noinput :
+  Ran 20 tests, OK (exit 0).
+- Workshop, invocation 2 (crapi.shop.order_access_tests), IS_TESTING=true, --noinput :
+  Ran 7 tests, OK (exit 0).
+  Total Workshop : 27/27. Journaux : secure-workshop-tests.log ; rapports XML résumés : secure-workshop-xml-summary.txt.
+- Test mocké API7 (security-audit/evidence/test_api7_destination_regression.py copié temporairement dans
+  le conteneur sous crapi/merchant/test_api7_runtime.py, puis supprimé) :
+  Ran 12 tests, OK, dont API7DestinationRegressionTest (7 tests : test_client_cannot_choose_callback_destination,
+  test_callback_requires_certificate_verification, etc.). Journal : secure-api7-mocked-tests.log.
+
+## Note
+Les tests Java et Go sont observés via les journaux de build (BUILD SUCCESSFUL / PASS), sans compteur détaillé extrait.
+Les images originales publiques :latest ne sont pas attribuées au commit b5fc307.

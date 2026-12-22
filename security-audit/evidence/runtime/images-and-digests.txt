@@ -1,0 +1,30 @@
+# Images utilisees — Mission 05 (2026-12-22T18:17:26Z)
+
+## Pile originale (images publiques Docker Hub :latest, tirees le 2026-12-22)
+chromadb/chroma:latest digest=sha256:1e0b73a187a28757c572acba508c46f48c9e8b0acaf5c20e6d95cdedce1acdf6 id=1e0b73a187a2 size=826MB
+crapi/crapi-chatbot:latest digest=sha256:36d274d54182a8baddba7ede17282035bb43ab9cb9cf87927e1fe7109901e0aa id=36d274d54182 size=1.88GB
+crapi/crapi-community:latest digest=sha256:8ba0c7eda86ae065a673f1fa554d0109a24f25c5a8d65097ae024e5ee715c54e id=8ba0c7eda86a size=50.4MB
+crapi/crapi-identity:latest digest=sha256:5d1db5b3ba8e02bc68711ec6fc4e35ed7cd8b87e63785ece9e7ff5b5e36c5260 id=5d1db5b3ba8e size=854MB
+crapi/crapi-web:latest digest=sha256:b27d246c646bd33898e7d1d2095b6e7576c0993a7b81a73aa7386929493d7151 id=b27d246c646b size=246MB
+crapi/crapi-workshop:latest digest=sha256:d4d2d94d35a31e211b04d5a771881f5ae13e358e8fa0804463ae3bace05dd815 id=d4d2d94d35a3 size=421MB
+crapi/gateway-service:latest digest=sha256:97dade9daf0e758547b1686e2d3303c8c9b79838167f728a9211f0ee1f4622b0 id=97dade9daf0e size=140MB
+crapi/mailhog:latest digest=sha256:015c23f79d40c9dc1800cd0a458503b89aeda3b585a12c37d53829d6c7d61fdd id=015c23f79d40 size=35.4MB
+mongo:4.4 digest=sha256:4be76f674fc4b27859816811b8baa3c51830eb1dbf4ca81a51e26b79edd662ef id=4be76f674fc4 size=591MB
+postgres:14 digest=sha256:c0e9c0e9bac7e4c1834b698217a03ee5c708de30d313c84a506972de0e24b059 id=c0e9c0e9bac7 size=648MB
+
+## Pile securisee (construite localement depuis le snapshot 7a9cff0)
+crapi/crapi-chatbot:secure-7a9cff0 id=5ae2075d1afd size=2.56GB
+crapi/crapi-community:secure-7a9cff0 id=dd0a53251166 size=51.7MB
+crapi/crapi-identity:secure-7a9cff0 id=1d795840788f size=866MB
+crapi/crapi-web:secure-7a9cff0 id=31695346a70f size=284MB
+crapi/crapi-workshop:secure-7a9cff0 id=41711d1418a2 size=446MB
+crapi/gateway-service:secure-7a9cff0 id=946b2466ab7e size=127MB
+
+## Labels OCI — image Identity (snapshot + correctif API5)
+{"com.crapi.patch":"api5-admin-video-delete","org.opencontainers.image.revision":"7a9cff0e0edfb6ca14346ab83838df45b7c2eca5","org.opencontainers.image.version":"secure-7a9cff0-api5patch"}
+
+## Labels OCI — image Chatbot (snapshot + dependance epinglee + CORS)
+{"com.crapi.patch":"pin-sqlalchemy-2.0.43,cors-origins-from-env","org.opencontainers.image.revision":"7a9cff0e0edfb6ca14346ab83838df45b7c2eca5","org.opencontainers.image.source":"https://github.com/nada147/api","org.opencontainers.image.version":"secure-7a9cff0"}
+
+## Note
+Les images originales publiques :latest ne sont pas attribuees au commit b5fc307 : seul leur digest est consigne.

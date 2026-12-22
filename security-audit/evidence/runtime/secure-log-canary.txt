@@ -1,0 +1,6 @@
+# Preuve journalisation — pile securisee (crapi-secure-web)
+Date: 2026-12-22T18:17:10Z
+Canari fictif envoye dans la query string: RTCANARY7fedda3e432c46bf
+Occurrences dans docker logs crapi-secure-web: 0
+Occurrences du parametre rt_canary dans docker logs crapi-secure-web: 0
+Note: aucun canari ni parametre de requete n'est journalise par le proxy de la pile securisee.

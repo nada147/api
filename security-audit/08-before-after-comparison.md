@@ -29,3 +29,5 @@ Pour la version sécurisée, des images Community, Web, Identity et Gateway ont 
 **La reconstruction partielle est faite, mais le déploiement comparatif n'est pas prêt.** Les tests source de régression confirment les protections ciblées. Il manque les images Workshop et Chatbot, le stack isolé n'a pas été lancé, la suite fonctionnelle n'a pas été exécutée et aucun handshake interservices des nouvelles images n'a été vérifié. Les conteneurs originaux restent intacts.
 
 Après les builds restants, tester les images isolément avec une base/volumes propres, exécuter les parcours fonctionnels dans cet environnement et vérifier CORS, logs expurgés et handshakes TLS. Le déploiement/remplacement des conteneurs actuels reste distinct et nécessite un feu vert explicite.
+
+> **Mise à jour Mission 05 (2026-12-22)** : ce document décrit l'état historique de la mission 04. Les builds restants, le déploiement isolé et les tests avant/après ont été réalisés localement ; voir [14-final-before-after-comparison.md](14-final-before-after-comparison.md) et [13-regression-test-results.md](13-regression-test-results.md) pour les résultats réels mesurés.

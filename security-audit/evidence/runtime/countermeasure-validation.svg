@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="0 0 820 400" role="img" aria-label="Contremesures présentes dans le code et validées en runtime">
+  <rect width="820" height="400" fill="#ffffff"/>
+  <text x="24" y="32" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#111827">Contremesures : présence statique et validation runtime locale</text>
+  <text x="24" y="54" font-family="Arial, sans-serif" font-size="12" fill="#4b5563">Exécution du 2026-12-22 — snapshot 7a9cff0 + correctifs minimaux, piles locale 8888 (avant) et 8889 (après)</text>
+
+  <g font-family="Arial, sans-serif" font-size="12" fill="#111827">
+    <rect x="500" y="70" width="12" height="12" fill="#3b82f6"/>
+    <text x="518" y="81">Présente dans le code sécurisé</text>
+    <rect x="700" y="70" width="12" height="12" fill="#10b981"/>
+    <text x="718" y="81">Validée runtime</text>
+
+    <text x="24" y="132">API1 — propriétaire</text>
+    <rect x="230" y="120" width="220" height="14" fill="#3b82f6"/>
+    <rect x="470" y="120" width="220" height="14" fill="#10b981"/>
+    <text x="700" y="132">4/4 tests</text>
+
+    <text x="24" y="168">API2 — JWT strict</text>
+    <rect x="230" y="156" width="220" height="14" fill="#3b82f6"/>
+    <rect x="470" y="156" width="220" height="14" fill="#10b981"/>
+    <text x="700" y="168">4/4 tests</text>
+
+    <text x="24" y="204">API5 — rôles et permissions</text>
+    <rect x="230" y="192" width="220" height="14" fill="#3b82f6"/>
+    <rect x="470" y="192" width="220" height="14" fill="#10b981"/>
+    <text x="700" y="204">4/4 tests</text>
+
+    <text x="24" y="240">API7 — destination sortante</text>
+    <rect x="230" y="228" width="220" height="14" fill="#3b82f6"/>
+    <rect x="470" y="228" width="220" height="14" fill="#10b981"/>
+    <text x="700" y="240">1/1 test</text>
+
+    <text x="24" y="276">API8 — CORS et journaux</text>
+    <rect x="230" y="264" width="220" height="14" fill="#3b82f6"/>
+    <rect x="470" y="264" width="220" height="14" fill="#10b981"/>
+    <text x="700" y="276">3/3 tests</text>
+
+    <text x="24" y="312">API10 — TLS</text>
+    <rect x="230" y="300" width="220" height="14" fill="#3b82f6"/>
+    <rect x="470" y="300" width="220" height="14" fill="#10b981"/>
+    <text x="700" y="312">2/2 tests</text>
+  </g>
+
+  <text x="24" y="352" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="#111827">Total : 6/6 contremesures présentes dans le code, 6/6 validées en runtime local (18/18 tests de sécurité).</text>
+  <text x="24" y="372" font-family="Arial, sans-serif" font-size="11" fill="#6b7280">Correctif API5 appliqué : règle hasRole("ADMIN") sur DELETE /identity/api/v2/admin/videos/**. Baseline = images publiques latest, non attribuées à b5fc307.</text>
+  <text x="24" y="388" font-family="Arial, sans-serif" font-size="11" fill="#6b7280">Les tests ciblent six catégories ; API3, API4, API6 et API9 ne sont pas évaluées. Cette figure ne prouve pas que l'application est sécurisée sur toute sa surface.</text>
+</svg>
